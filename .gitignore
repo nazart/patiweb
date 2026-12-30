@@ -1,1 +1,17 @@
 .DS_Store
+
+# herramientas locales de diseño (skills del proyecto y salidas del Taste Skill)
+.agents/
+.taste-skill/
+skills-lock.json
+
+# monorepo: dependencias y compilados del backend/infra
+node_modules/
+infra/bin/
+
+# caché de Python del generador
+__pycache__/
+
+# resultados de Playwright
+test-results/
+playwright-report/
