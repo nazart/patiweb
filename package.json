@@ -3,8 +3,8 @@
   "private": true,
   "description": "Monorepo de pati.pe: web estática (web/), backend del formulario (backend/), IaC (infra/), generador (tools/site/) y pruebas (tests/).",
   "scripts": {
-    "build:site": "python3 tools/site/build.py",
-    "check:site": "python3 tools/site/check.py",
+    "build:site": "node tools/python.cjs tools/site/build.py",
+    "check:site": "node tools/python.cjs tools/site/check.py",
     "test:unit": "npm --prefix backend/contact test",
     "test:types": "npm --prefix infra run typecheck",
     "test:e2e": "playwright test",
