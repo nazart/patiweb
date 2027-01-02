@@ -124,26 +124,58 @@
   <span class="blob b1"></span>
   <div class="wrap">
     <h1 class="h2">Eliminar tu cuenta.</h1>
-    <p>Desde la app o pidiéndonoslo, cuando quieras.</p>
+    <p>Desde tu perfil o aquí mismo, sin instalar la app.</p>
   </div>
 </section><section class="trust legal">
   <div class="wrap legal-wrap prose">
-    <p class="legal-intro">Puedes eliminar tu cuenta de Pati cuando quieras. Así funciona.</p>
+    <p class="legal-intro">También puedes solicitar el cierre si usaste Pati por WhatsApp o si tu cuenta está suspendida.</p>
+    <form id="closure" class="card claim-form" hidden method="post" autocomplete="off">
+      <progress max="4" value="1" aria-label="Avance de la solicitud"></progress>
+      <fieldset>
+        <legend>1. Verifica tu celular</legend>
+        <label>Celular registrado en Pati<input id="close-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="987 654 321" required maxlength="18"></label>
+        <p>Enviaremos un código por SMS para verificar que la cuenta es tuya.</p>
+      </fieldset>
+      <fieldset disabled hidden>
+        <legend>2. Ingresa el código del SMS</legend>
+        <label>Código de 6 dígitos<input id="close-sms" required pattern="[0-9]{6}" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+      </fieldset>
+      <fieldset disabled hidden>
+        <legend>3. Revisa qué perderás</legend>
+        <p>Cerraremos tus sesiones y eliminaremos tus perfiles, pedidos, ofertas, ubicaciones, fotos, tiendas, favoritos y productos. No podrás recuperarlos.</p>
+        <strong id="close-balance"></strong>
+        <label>Correo de contacto<input id="close-email" type="email" required maxlength="254" autocomplete="email"></label>
+        <p class="hint">Solo para verificar el correo y comunicar el resultado. Al confirmar el envío de la respuesta final, retiraremos la dirección del trámite.</p>
+        <label class="check"><input required type="checkbox"> Entiendo que la eliminación es irreversible y que perderé mi saldo gratuito.</label>
+      </fieldset>
+      <fieldset disabled hidden>
+        <legend>4. Confirma la eliminación</legend>
+        <label>Código de 8 dígitos enviado a tu correo<input id="close-code" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code"></label>
+        <p>El código vence en 15 minutos. Al confirmar, tu cuenta se bloqueará de inmediato y comenzará el borrado.</p>
+      </fieldset>
+      <p role="alert" hidden></p>
+      <button class="btn" type="submit">Enviar código por SMS</button>
+      <button class="secondary" type="button" id="close-resend" hidden>Reenviar código</button>
+      <button class="secondary" type="button" id="close-reset" hidden>Cancelar y volver al inicio</button>
+      <div id="close-done" hidden role="status" tabindex="-1">
+        <h2>Solicitud recibida</h2><p>Cerramos tus sesiones. Te enviaremos el resultado por correo. Guarda tu referencia.</p><output></output>
+      </div>
+    </form>
     <div class="steps-legal">
-      <article class="card"><h2>Desde la app</h2><ol><li>Abre Pati e inicia sesión.</li><li>Entra a tu <strong>Perfil</strong>.</li><li>Elige <strong>Eliminar cuenta</strong> y confirma.</li></ol></article>
-      <article class="card"><h2>Sin la app</h2><p>Escríbenos desde el número de celular registrado en tu cuenta y pide la eliminación:</p>
+      <article class="card"><h2>Desde la app</h2><ol><li>Abre Pati e inicia sesión.</li><li>Entra a tu <strong>Perfil</strong>.</li><li>Elige <strong>Eliminar mi cuenta o datos</strong>, luego <strong>Eliminar mi cuenta</strong> y verifica tu celular y correo antes de confirmar.</li></ol></article>
+      <article class="card"><h2>¿Necesitas ayuda?</h2><p>Si no tienes acceso al celular o al formulario, contáctanos para verificar tu identidad y atender tu solicitud.</p>
         <a class="btn wa" href="https://wa.me/51924519233?text=Hola%20Pati%2C%20quiero%20eliminar%20mi%20cuenta.%20Mi%20n%C3%BAmero%20registrado%20es%3A%20%28%23eliminar-cuenta%29"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Pedir por WhatsApp</a>
         <p>o al correo <a href="mailto:hola@pati.pe?subject=Eliminar%20mi%20cuenta%20de%20Pati">hola@pati.pe</a> indicando tu número de celular. Para proteger tu cuenta, podemos pedirte confirmar que eres el titular.</p></article>
     </div>
     <h2>Qué se elimina</h2>
     <ul><li>Tu cuenta y perfil: nombre, celular, distrito, fecha de nacimiento y género.</li><li>Si eres vendedor: tu perfil de negocio, catálogo, fotos, ofertas, créditos y código de referido.</li><li>Tus solicitudes, sus fotos y la ubicación con que se crearon, y tus favoritos.</li><li>Los comentarios que nos enviaste desde la app y tu historial de notificaciones.</li><li>El token de notificaciones de tu dispositivo y tu perfil en la analítica de uso.</li></ul>
     <h2>Antes de eliminarla, ten en cuenta</h2>
-    <ul><li><strong>Pierdes todos tus créditos</strong>, tanto los gratuitos como los comprados. Antes de confirmar, la app te muestra cuántos tienes.</li><li><strong>Si tu cuenta está suspendida</strong> porque el equipo de Pati revisó una denuncia, no podrás eliminarla mientras dure la suspensión. Cuando termine, podrás hacerlo.</li><li><strong>Puedes volver cuando quieras</strong> creando una cuenta nueva, incluso con el mismo celular. Empezará desde cero, como cualquier cuenta nueva: no recuperarás nada de lo eliminado.</li></ul>
+    <ul><li><strong>Pierdes todos tus créditos gratuitos.</strong> Te mostraremos tu saldo antes de confirmar si eres vendedor.</li><li><strong>Puedes volver cuando termine el proceso</strong> creando una cuenta nueva, incluso con el mismo celular. Empezará desde cero, como cualquier cuenta nueva: no recuperarás nada de lo eliminado.</li></ul>
     <h2>Plazo</h2>
-    <p>Al confirmar, tu sesión se cierra y tu cuenta deja de estar disponible de inmediato. Eliminamos tus datos dentro de los <strong>30 días</strong> siguientes a tu solicitud.</p>
+    <p>Al confirmar, tu sesión se cierra y tu cuenta deja de estar disponible de inmediato. Nuestro objetivo es eliminar los datos operativos en 24 horas. Respondemos en un máximo ordinario de <strong>10 días hábiles</strong> desde el día siguiente de la solicitud. Si se requiere una ampliación justificada te avisaremos dentro de ese plazo. Las copias de recuperación protegidas expiran según su ciclo. Al restaurarlas volvemos a aplicar las eliminaciones antes de dar acceso.</p>
     <h2>Qué conservamos y por cuánto tiempo</h2>
     <p>Solo conservamos lo siguiente, por los motivos indicados y únicamente para ese fin. Vencido el plazo, lo eliminamos.</p>
-<div class="table-wrap" role="region" aria-label="Datos que conservamos" tabindex="0"><table><thead><tr><th>Dato</th><th>Por qué</th><th>Plazo</th></tr></thead><tbody><tr><td data-label="Dato">Registros de compras de créditos, si las hubo</td><td data-label="Por qué">Obligaciones tributarias</td><td data-label="Plazo">5 años</td></tr><tr><td data-label="Dato">Hojas del Libro de Reclamaciones que presentaste</td><td data-label="Por qué">Lo exige el reglamento del Libro de Reclamaciones</td><td data-label="Plazo">Al menos 2 años desde su presentación</td></tr><tr><td data-label="Dato">Denuncias y sanciones por fraude o abuso</td><td data-label="Por qué">Evitar que se vuelva a defraudar y atender reclamos o procesos</td><td data-label="Plazo">Mientras dure el caso, hasta 2 años</td></tr><tr><td data-label="Dato">Calificaciones que dejaste a vendedores</td><td data-label="Por qué">Mantener la reputación de los vendedores</td><td data-label="Plazo">Se anonimizan: dejan de identificarte</td></tr><tr><td data-label="Dato">Registros técnicos del servidor (logs)</td><td data-label="Por qué">Seguridad del servicio</td><td data-label="Plazo">Se borran solos a los 30 días</td></tr></tbody></table></div>    <p>Más detalles en nuestra <a href="/privacidad/">Política de privacidad</a>.</p>
+<div class="table-wrap" role="region" aria-label="Datos que conservamos" tabindex="0"><table><thead><tr><th>Dato</th><th>Por qué</th><th>Plazo</th></tr></thead><tbody><tr><td data-label="Dato">Identificador técnico anterior, sin celular ni perfil</td><td data-label="Por qué">Evitar que operaciones atrasadas restauren datos eliminados</td><td data-label="Plazo">Hasta 2 años después del cierre</td></tr><tr><td data-label="Dato">Referencia del trámite y registros de auditoría de datos personales</td><td data-label="Por qué">Acreditar la atención y la seguridad del tratamiento</td><td data-label="Plazo">Al menos 2 años</td></tr><tr><td data-label="Dato">Correo de contacto del trámite</td><td data-label="Por qué">Comunicar el resultado</td><td data-label="Plazo">Hasta confirmar el envío del resultado final. Si hay una incidencia, hasta aclararla.</td></tr><tr><td data-label="Dato">Hojas del Libro de Reclamaciones que presentaste</td><td data-label="Por qué">Lo exige el reglamento del Libro de Reclamaciones</td><td data-label="Plazo">Al menos 2 años desde su presentación</td></tr><tr><td data-label="Dato">Denuncias y sanciones por fraude o abuso</td><td data-label="Por qué">Evitar que se vuelva a defraudar y atender reclamos o procesos</td><td data-label="Plazo">Mientras dure el caso, hasta 2 años</td></tr><tr><td data-label="Dato">Puntuaciones que diste a otros vendedores</td><td data-label="Por qué">Mantener su reputación sin identificarte ni guardar tus comentarios</td><td data-label="Plazo">Solo en totales anónimos mientras exista el vendedor</td></tr><tr><td data-label="Dato">Registros técnicos ordinarios</td><td data-label="Por qué">Seguridad del servicio</td><td data-label="Plazo">30 días</td></tr></tbody></table></div>    <p>Más detalles en nuestra <a href="/privacidad/">Política de privacidad</a>.</p>
   </div>
 </section>
 </main>

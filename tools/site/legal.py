@@ -11,7 +11,7 @@ def sec(id_, title, simple, body):
     return {"id": id_, "title": title, "simple": simple, "body": body}
 
 
-def render(sections, intro):
+def render(sections, intro, updated=UPDATED):
     toc = "".join('<li><a href="#%s">%s</a></li>' % (s["id"], s["title"]) for s in sections)
     parts = []
     for i, s in enumerate(sections, 1):
@@ -24,7 +24,7 @@ def render(sections, intro):
     <nav class="card legal-toc" aria-label="Índice"><b>Índice</b><ol>%s</ol></nav>
     <div class="prose">%s</div>
   </div>
-</section>''' % (EFFECTIVE_ISO, EFFECTIVE, UPDATED, intro, toc, "\n".join(parts))
+</section>''' % (EFFECTIVE_ISO, EFFECTIVE, updated, intro, toc, "\n".join(parts))
 
 
 def table(head, rows, label="Tabla"):
@@ -41,7 +41,7 @@ def privacy(L, email, wa_link, wa_human):
             '''<ul class="checks">
 <li>No vendemos tus datos personales ni mostramos publicidad de terceros.</li>
 <li>Usamos tu ubicación solo mientras usas la app, para encontrar vendedores cerca de ti. Nunca en segundo plano.</li>
-<li>El vendedor no ve tu número de celular.</li>
+<li>Los vendedores seleccionados pueden ver tu pedido y tu primer nombre. Pati no les muestra tu celular ni tu ubicación exacta.</li>
 <li>Nuestros proveedores están en EE. UU.; por eso tus datos se transfieren a ese país con medidas de protección.</li>
 <li>Puedes acceder a tus datos, corregirlos o eliminar tu cuenta cuando quieras.</li>
 </ul>'''),
@@ -54,11 +54,12 @@ def privacy(L, email, wa_link, wa_human):
             "Lo necesario para crear tu cuenta, conectar tu pedido con vendedores cercanos y mantener la app segura.",
             table(["Tipo de dato", "Quién", "Para qué"], label="Datos que recogemos", rows=[
                 ["Número de celular", "Todos", "Crear tu cuenta y verificarla con un código por SMS."],
-                ["Nombre, apellido, distrito, fecha de nacimiento y género", "Todos", "Tu perfil, confirmar que eres mayor de edad y entender a quién sirve Pati."],
+                ["Nombre, apellido, distrito, fecha de nacimiento y género", "Todos", "Crear tu perfil, confirmar que eres mayor de edad y entender a quién sirve Pati. Al pedir un producto, tu primer nombre permite que los vendedores seleccionados te identifiquen."],
                 ["Lo que sueles buscar", "Compradores", "Mejorar las sugerencias y el emparejamiento."],
-                ["Solicitudes: descripción, categoría y fotos de referencia", "Compradores", "Enviar tu pedido a los vendedores del rubro."],
+                ["Solicitudes: descripción y, si las hay, categoría y fotos de referencia", "Compradores", "Enviar tu pedido a los vendedores del rubro."],
                 ["Ubicación precisa al crear una solicitud", "Compradores", "Encontrar vendedores a unos 3 km y mostrarte la ruta."],
-                ["Calificaciones, comentarios y denuncias", "Compradores", "Medir la calidad del servicio y moderar abusos."],
+                ["Calificaciones y comentarios", "Compradores", "Medir la calidad del servicio."],
+                ["Denuncias, incluido el texto del comentario denunciado cuando corresponda", "Compradores y vendedores", "Revisar el contenido, moderar abusos y prevenir fraudes."],
                 ["Nombre del negocio, dirección, RUC y descripción", "Vendedores", "Tu perfil de negocio y ubicar tu tienda en el mapa."],
                 ["Catálogo: productos, precios y fotos", "Vendedores", "Mostrar lo que vendes y emparejarte con pedidos."],
                 ["Ofertas: precio, mensaje y fotos", "Vendedores", "Responder solicitudes de compradores."],
@@ -69,9 +70,10 @@ def privacy(L, email, wa_link, wa_human):
                 ["Comentarios que nos envías desde la app (ideas, fallas o pedidos de ayuda)", "Todos", "Mejorar Pati y darte soporte."],
                 ["Mensajes con nuestro asistente de WhatsApp y la ubicación, si la compartes", "Compradores", "Registrarte y crear solicitudes sin la app."],
                 ["Número de Yape y datos de la compra (paquete, monto, estado)", "Vendedores que compren créditos, cuando se habilite", "Procesar el pago con Culqi. No guardamos el código de aprobación de Yape ni datos de tarjetas."],
-                ["Nombre, correo, celular y mensaje del formulario web", "Quien nos escribe", "Responder tu consulta."],
+                ["Correo electrónico de contacto para solicitudes de privacidad", "Quien solicita la eliminación de su cuenta o datos en la app o la web", "Verificar el correo mediante un código, gestionar la solicitud y comunicar el resultado. No lo añadimos a tu perfil ni lo usamos para publicidad."],
+                ["Nombre, correo, celular si lo indicas, motivo, mensaje, página de origen, dirección IP y datos del navegador del formulario web", "Quien nos escribe", "Responder tu consulta y prevenir envíos abusivos."],
                 ["Nombre, documento, domicilio, teléfono, correo y detalle del reclamo", "Quien presenta un reclamo o queja", "Atender tu reclamo o queja en el Libro de Reclamaciones, como exige la ley."],
-            ]) + '''<p><strong>En la app no usamos</strong> tu cámara ni tu micrófono, y <strong>no recogemos</strong> tus contactos, tu DNI, tu correo, tu ubicación en segundo plano ni identificadores de publicidad. No te rastreamos entre otras apps o sitios.</p>'''),
+            ]) + '''<p><strong>En la app no usamos</strong> tu cámara ni tu micrófono, y <strong>no recogemos</strong> tus contactos, tu DNI, tu ubicación en segundo plano ni identificadores de publicidad. No necesitas correo para registrarte, comprar o vender. En la app y en el formulario de eliminación solo lo pedimos para tramitar solicitudes de privacidad. No te rastreamos entre otras apps o sitios.</p>'''),
         sec("permisos", "Permisos del celular",
             "Solo pedimos ubicación, fotos y notificaciones, y puedes desactivarlos.",
             '''<ul>
@@ -90,26 +92,29 @@ def privacy(L, email, wa_link, wa_human):
 <li>Gestionar créditos y el programa de referidos.</li>
 <li>Enviarte notificaciones del servicio.</li>
 <li>Gestionar calificaciones, denuncias y bloqueos, moderar contenido, prevenir fraudes y suspender cuentas que incumplan los <a href="/terminos/">Términos</a>.</li>
-<li>Atender tus consultas, reclamos y solicitudes de derechos.</li>
+<li>Atender tus consultas, reclamos y solicitudes de derechos. Si usas el formulario de privacidad de la app o de la web, necesitas un correo al que tengas acceso. El código de verificación vence a los 15 minutos.</li>
 <li>Medir el uso de la app y corregir errores.</li>
 <li>Cumplir obligaciones legales y requerimientos de autoridades.</li>
 </ul>
-<p><strong>Finalidad opcional</strong>, solo con tu consentimiento: enviarte novedades y promociones de Pati por notificación, SMS, WhatsApp o correo. Puedes aceptar o no, y retirar tu consentimiento en cualquier momento escribiéndonos; esto no afecta el uso de la app.</p>'''),
+<p><strong>Finalidad opcional</strong>, solo con tu consentimiento: enviarte novedades y promociones de Pati por notificación, SMS o WhatsApp. Puedes aceptar o no, y retirar tu consentimiento en cualquier momento escribiéndonos; esto no afecta el uso de la app.</p>'''),
         sec("automatizado", "Emparejamiento automático",
             "Un sistema automático decide a qué vendedores llega tu pedido.",
-            '''<p>Para decidir qué vendedores reciben una solicitud, analizamos de forma automática su texto, su categoría, la distancia y el catálogo de cada vendedor. Para entender el texto usamos servicios de inteligencia artificial de Google (Gemini) y de TypeSafe AI, que reciben solo el texto de la solicitud y el nombre y la descripción de los productos, sin tu nombre ni tu número de celular. Este proceso no produce decisiones con efectos legales sobre ti; si crees que no funciona bien en tu caso, escríbenos y lo revisará una persona.</p>'''),
+            '''<p>Para decidir qué vendedores reciben una solicitud, analizamos de forma automática su texto, la categoría si está disponible, la distancia y el catálogo de cada vendedor. Para entender el texto usamos servicios de inteligencia artificial de Google (Gemini) y de TypeSafe AI, que reciben solo el texto de la solicitud y el nombre y la descripción de los productos, sin tu nombre ni tu número de celular. Este proceso no produce decisiones con efectos legales sobre ti; si crees que no funciona bien en tu caso, escríbenos y lo revisará una persona.</p>'''),
         sec("visibilidad", "Qué ve la otra parte",
-            "El vendedor ve tu pedido, no tu número. Tú ves la oferta y dónde está la tienda.",
+            "Los vendedores seleccionados pueden ver tu pedido y tu primer nombre. Tú ves la oferta y dónde está la tienda.",
             '''<ul>
-<li><strong>El vendedor ve</strong> la descripción, la categoría y las fotos de tu solicitud. <strong>No ve tu número de celular.</strong></li>
+<li><strong>Si compras,</strong> los vendedores que Pati selecciona para tu solicitud pueden ver la descripción, las fotos que adjuntes y la categoría si está disponible. Al abrir tu perfil, pueden ver tu primer nombre.</li>
+<li>Durante los 10 minutos que dura tu solicitud, esos vendedores pueden abrirla y enviarte una oferta. Al vencer el plazo, solo quienes respondieron conservan acceso al detalle. Si cualquiera de las dos partes bloquea a la otra, el vendedor pierde ese acceso mientras siga vigente el bloqueo.</li>
+<li><strong>Pati no muestra a los vendedores</strong> tus apellidos, tu número de celular, tu dirección ni tus coordenadas exactas. Usamos tu ubicación para encontrar tiendas cercanas. Evita incluir datos personales en la descripción o las fotos, porque quienes reciban el pedido podrán ver lo que compartas.</li>
 <li><strong>El comprador ve</strong> de cada oferta: nombre del negocio, dirección de la tienda, precio, mensaje, fotos, catálogo y la ruta en el mapa.</li>
 <li>Si un comprador califica a un vendedor, la calificación queda asociada al perfil del vendedor.</li>
 </ul>'''),
         sec("proveedores", "Con quién compartimos datos",
             "Solo con los proveedores que hacen funcionar Pati, y con autoridades cuando la ley lo exige. Nunca los vendemos.",
             '''<p>Trabajamos con estos proveedores, que tratan datos por encargo nuestro y solo para estas finalidades:</p>''' + table(["Proveedor", "País", "Para qué"], label="Proveedores", rows=[
-                ["Amazon Web Services", "EE. UU.", "Alojamiento de la app, base de datos y fotos."],
+                ["Amazon Web Services", "EE. UU.", "Alojamiento de la app, base de datos, fotos y envío de correos de servicio mediante Amazon SES."],
                 ["Twilio", "EE. UU.", "SMS de verificación y asistente de WhatsApp."],
+                ["Google (Hojas de cálculo)", "EE. UU.", "Seguimiento de consultas de la web y del Libro de Reclamaciones cuando está habilitado."],
                 ["Google (Maps)", "EE. UU.", "Mapas, rutas y ubicación de tiendas a partir de su dirección."],
                 ["Google (Gemini)", "EE. UU.", "Emparejamiento automático de solicitudes y productos."],
                 ["TypeSafe AI", "EE. UU.", "Decidir qué productos son relevantes para cada solicitud (solo el texto de la solicitud y de los productos)."],
@@ -122,18 +127,25 @@ def privacy(L, email, wa_link, wa_human):
             "Tus datos se guardan en servidores de EE. UU.",
             '''<p>Nuestros servidores (Amazon Web Services, región de Virginia) y la mayoría de nuestros proveedores están en Estados Unidos. Al usar Pati, tus datos se transfieren a ese país. Elegimos proveedores que ofrecen garantías de seguridad y confidencialidad adecuadas, conforme a la Ley N.º 29733 y su reglamento.</p>'''),
         sec("conservacion", "Cuánto tiempo guardamos tus datos",
-            "Mientras tengas cuenta, y la borramos 30 días después de que la elimines.",
+            "Los plazos dependen del dato. Por ejemplo, conservamos los pedidos durante 12 meses.",
             table(["Dato", "Plazo"], label="Plazos de conservación", rows=[
-                ["Datos de tu cuenta y perfil", "Mientras tu cuenta esté activa. Se eliminan dentro de los 30 días siguientes a la eliminación de la cuenta."],
-                ["Solicitudes y la ubicación con que se crearon", "12 meses desde su creación."],
-                ["Conversación con el asistente de WhatsApp", "24 horas."],
-                ["Mensajes del formulario web", "12 meses."],
-                ["Registros técnicos del servidor (logs)", "30 días."],
+                ["Datos de tu cuenta y perfil", "Mientras tu cuenta esté activa. Al confirmar el cierre se bloquea el acceso y comienza la eliminación sin esperar a que venzan los plazos ordinarios."],
+                ["Correo de contacto para solicitudes de privacidad en la app o la web", "Mientras gestionamos el trámite. Lo retiramos del registro operativo al confirmar el envío de la respuesta final. Si el envío falla o queda por confirmar, lo conservamos para resolverlo."],
+                ["Solicitudes de compra, ubicación, ofertas y favoritos asociados", "12 meses desde la creación de la solicitud, también si se hizo por WhatsApp. Las calificaciones, denuncias y decisiones de bloqueo se gestionan por separado."],
+                ["Fotos de solicitudes y ofertas", "365 días desde la carga. Este plazo no se aplica a las fotos del catálogo."],
+                ["Identificador interno de la cuenta cerrada", "Hasta 2 años tras el cierre, solo para impedir que operaciones atrasadas vuelvan a crear datos. No impide registrarte de nuevo."],
+                ["Bloqueos entre cuentas", "Mientras mantengas el bloqueo. Conservamos los identificadores necesarios para aplicarlo y reconocerlo en tu lista."],
+                ["Historial de notificaciones en Pati", "30 días desde cada notificación."],
+                ["Estado de la conversación del asistente de WhatsApp en Pati", "24 horas desde la última actualización. Esto no borra el chat de tu teléfono."],
+                ["Mensajes del formulario de contacto web", "12 meses desde su envío. Los reclamos tienen un plazo propio."],
+                ["Registros técnicos ordinarios del servidor", "30 días."],
+                ["Auditoría de accesos y tratamiento de datos personales", "Al menos 2 años, con acceso restringido. Incluye la referencia, las fechas y las actuaciones del trámite."],
+                ["Copias de recuperación del formulario web", "Hasta 35 días adicionales en copias destinadas a recuperar el servicio. Al restaurarlas se vuelven a aplicar los plazos de conservación."],
                 ["Hojas del Libro de Reclamaciones", "Al menos 2 años desde su presentación, como exige el reglamento del Libro de Reclamaciones."],
                 ["Registros de compras de créditos (cuando se habiliten)", "5 años, por obligaciones tributarias."],
                 ["Denuncias y sanciones por fraude o abuso", "Mientras dure el caso, hasta 2 años, para prevenir nuevos fraudes y atender reclamos o procesos."],
-                ["Calificaciones a vendedores, tras eliminar tu cuenta", "Se anonimizan para mantener la reputación del vendedor."],
-            ]) + "<p>Vencidos estos plazos, eliminamos los datos o los anonimizamos para que ya no te identifiquen.</p>"),
+                ["Calificaciones y comentarios sobre vendedores", "Al eliminar tu cuenta retiramos tus comentarios y conservamos solo la suma y cantidad de puntuaciones que diste a otros vendedores. Si eres vendedor, se eliminan las calificaciones recibidas."],
+            ]) + "<p>Al vencer cada plazo iniciamos la eliminación o anonimización. La limpieza de los sistemas de almacenamiento puede tardar unos días en completarse.</p>"),
         sec("seguridad", "Cómo protegemos tus datos",
             "Cifrado, acceso restringido y fotos con enlaces temporales.",
             '''<ul>
@@ -150,8 +162,8 @@ def privacy(L, email, wa_link, wa_human):
 <p>Escríbenos a %s desde el número registrado en tu cuenta, indicando qué derecho quieres ejercer. Para proteger tu cuenta podemos pedirte verificar tu identidad. Responderemos dentro de los plazos que establece la ley.</p>
 <p>Si no estás conforme con nuestra respuesta, puedes presentar una reclamación ante la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.</p>''' % contact),
         sec("eliminar", "Eliminar tu cuenta",
-            "Puedes eliminarla desde la app o pidiéndonoslo.",
-            '''<p>Puedes eliminar tu cuenta desde la app o solicitarlo por correo o WhatsApp. Tu cuenta deja de estar disponible de inmediato y eliminamos tus datos dentro de los <strong>30 días</strong> siguientes. Si tu cuenta está suspendida por una denuncia ya revisada, podrás eliminarla cuando termine la suspensión. Si vuelves a registrarte, tu nueva cuenta empieza desde cero. Solo conservamos, por el plazo indicado y únicamente para ese fin:</p>''' + table(["Dato", "Por qué", "Plazo"], label="Datos que conservamos tras eliminar la cuenta", rows=RETAINED_ROWS) + '''<p>El proceso paso a paso está en <a href="/eliminar-cuenta/">pati.pe/eliminar-cuenta</a>.</p>'''),
+            "Puedes solicitar el cierre en la app o en esta web.",
+            '''<p>Puedes solicitar el cierre desde la app o la web, incluso con una cuenta suspendida. Al confirmar, cerramos las sesiones y comenzamos el borrado. Respondemos en un máximo ordinario de 10 días hábiles desde el día siguiente a la solicitud. Si hace falta una ampliación justificada, te lo comunicaremos dentro de ese plazo. Si vuelves a registrarte, tu nueva cuenta empieza desde cero. Solo conservamos, por el plazo indicado y únicamente para ese fin:</p>''' + table(["Dato", "Por qué", "Plazo"], label="Datos que conservamos tras eliminar la cuenta", rows=RETAINED_ROWS) + '''<p>El proceso paso a paso está en <a href="/eliminar-cuenta/">pati.pe/eliminar-cuenta</a>.</p>'''),
         sec("menores", "Menores de edad",
             "Pati es solo para mayores de 18 años.",
             '''<p>Pati está dirigida a personas mayores de 18 años. No recogemos a sabiendas datos de menores; si detectamos una cuenta de un menor, la eliminaremos.</p>'''),
@@ -163,7 +175,7 @@ def privacy(L, email, wa_link, wa_human):
             '''<p>Podemos actualizar esta política cuando cambie la app o la ley. Si el cambio es importante, te avisaremos en la app y en nuestras redes antes de que entre en vigencia. Siempre encontrarás aquí la versión vigente y su fecha.</p>'''),
     ]
     intro = '<p class="legal-intro">En Pati cuidamos tus datos como nos gustaría que cuiden los nuestros. Aquí te contamos, en palabras simples, qué datos usamos, para qué y cuáles son tus derechos.</p>'
-    return render(S, intro)
+    return render(S, intro, updated="30 de diciembre de 2026")
 
 
 # ----------------------------------------------------------------- términos
@@ -208,13 +220,13 @@ def terms(L, email, wa_link, wa_human):
             "1 crédito = 1 oferta. Empiezas con 20 y recibes 15 cada mes, gratis.",
             '''<ul>
 <li>Enviar una oferta a una solicitud usa <strong>1 crédito</strong>.</li>
-<li>Al registrarte como vendedor recibes <strong>20 créditos de bienvenida</strong>, una sola vez.</li>
-<li>Cada mes calendario recibes <strong>15 créditos gratis</strong>. Los créditos gratis mensuales no se acumulan de un mes a otro.</li>
-<li><strong>Referidos:</strong> si un vendedor nuevo se registra con tu código, recibe 10 créditos al completar su catálogo, y tú recibes 10 cuando envía su primera oferta.</li>
+<li>Al registrarte como vendedor recibes <strong>20 créditos de bienvenida</strong>, una vez por cuenta.</li>
+<li>Cada mes calendario recibes <strong>15 créditos gratis</strong>. Los créditos que no uses se acumulan. Si pasas varios meses sin usar Pati, al volver se suman las cuotas pendientes.</li>
+<li><strong>Referidos:</strong> si un vendedor nuevo aplica tu código en Mis créditos antes de añadir su primer producto, recibe 10 créditos al añadirlo. Tú recibes 10 créditos cuando envía su primera oferta.</li>
 <li>Los créditos no son dinero: no se pueden canjear por dinero, transferir ni vender.</li>
 <li>Podemos anular créditos obtenidos con trampa, por ejemplo con cuentas falsas para aprovechar referidos.</li>
 </ul>
-<p><strong>Compra de créditos.</strong> Durante el lanzamiento Pati no vende créditos: el servicio es gratuito. Si más adelante habilitamos la compra de paquetes, te informaremos los precios, el medio de pago y sus condiciones antes de que esté disponible y actualizaremos estos Términos. Los créditos que compres no vencerán, pero se eliminan si eliminas tu cuenta.</p>'''),
+<p><strong>Compra de créditos.</strong> Durante el lanzamiento Pati no vende créditos: el servicio es gratuito. Si más adelante habilitamos la compra de paquetes, te informaremos los precios, el medio de pago y sus condiciones antes de que esté disponible y actualizaremos estos Términos. Por ahora no hay recargas de pago ni cobros por Yape.</p>'''),
         sec("reglas", "Lo que no está permitido",
             "Nada ilegal, falso ni abusivo.",
             '''<p>En Pati no está permitido:</p>
@@ -230,8 +242,8 @@ def terms(L, email, wa_link, wa_human):
         sec("calificaciones", "Calificaciones, denuncias y bloqueo",
             "Puedes calificar, denunciar y bloquear. Revisamos cada denuncia en un máximo de 24 horas.",
             '''<p><strong>Calificar.</strong> Al cerrar una solicitud, el comprador puede calificar al vendedor de 1 a 5 y dejar un comentario honesto.</p>
-<p><strong>Denunciar.</strong> Desde la app puedes denunciar una oferta o un vendedor por oferta falsa, cambio de precio, falta de respuesta, sospecha de fraude, robo o pérdida, acoso u otro motivo. También puedes escribirnos a hola@pati.pe o por WhatsApp.</p>
-<p><strong>Bloquear.</strong> Puedes bloquear a un usuario desde la app: dejarás de recibir sus ofertas y él dejará de ver tus solicitudes. Puedes desbloquearlo cuando quieras desde tu perfil.</p>
+<p><strong>Denunciar.</strong> Si compras, puedes denunciar una oferta o al vendedor desde el detalle de tu solicitud. Si vendes, puedes denunciar una solicitud desde el perfil del comprador y un comentario desde «Calificaciones recibidas». Si también quieres bloquear a la otra persona, envía primero la denuncia. Denunciar no bloquea a nadie ni modifica la calificación. También puedes escribirnos a hola@pati.pe o por WhatsApp.</p>
+<p><strong>Bloquear.</strong> Tanto compradores como vendedores pueden bloquear a la otra persona desde su perfil en la app. Mientras haya un bloqueo en cualquier sentido, el vendedor no podrá ver las solicitudes del comprador ni responderlas, y el comprador dejará de ver sus ofertas. Puedes retirar tu bloqueo desde «Usuarios bloqueados» en tu perfil.</p>
 <p><strong>Cómo moderamos.</strong> Una persona del equipo de Pati revisa cada denuncia en un máximo de 24 horas. Según la gravedad, podemos:</p>
 <ul>
 <li>retirar el contenido o la oferta denunciada;</li>
@@ -241,11 +253,11 @@ def terms(L, email, wa_link, wa_human):
 </ul>
 <p>Las calificaciones o denuncias falsas también incumplen estos Términos.</p>'''),
         sec("suspension", "Suspensión y cierre de cuenta",
-            "Podemos suspender cuentas que incumplan. Puedes eliminar la tuya, salvo mientras esté suspendida, y volver a empezar desde cero.",
+            "Podemos suspender cuentas que incumplan. Puedes solicitar el cierre incluso si tu cuenta está suspendida.",
             '''<p>Podemos suspender o cerrar una cuenta que incumpla estos Términos, ponga en riesgo a otros usuarios o lo exija una autoridad. Cuando sea posible te explicaremos el motivo, y puedes escribirnos si crees que es un error.</p>
-<p>Puedes dejar de usar Pati y <a href="/eliminar-cuenta/">eliminar tu cuenta</a> cuando quieras. Al eliminarla <strong>se eliminan todos tus créditos</strong>, tanto los gratuitos como los comprados.</p>
-<p><strong>Cuentas suspendidas.</strong> Si el equipo de Pati revisó una denuncia y suspendió tu cuenta, no podrás eliminarla mientras dure la suspensión. Cuando termine, podrás eliminarla con normalidad.</p>
-<p><strong>Volver a Pati.</strong> Después de eliminar tu cuenta puedes crear una nueva, incluso con el mismo celular. Empezará desde cero: no recuperarás tus datos, créditos, solicitudes, ofertas ni calificaciones anteriores.</p>'''),
+<p>Puedes dejar de usar Pati y <a href="/eliminar-cuenta/">eliminar tu cuenta</a> cuando quieras. Al confirmar <strong>pierdes tus créditos gratuitos</strong>. Actualmente no vendemos créditos.</p>
+<p><strong>Cuentas suspendidas.</strong> Puedes pedir el cierre desde la web aunque no puedas acceder a la app. Solo conservaremos evidencia necesaria y justificada para atender denuncias o prevenir fraude.</p>
+<p><strong>Volver a Pati.</strong> Después de eliminar tu cuenta puedes crear una nueva, incluso con el mismo celular. Empezará desde cero: no recuperarás tus datos, créditos, solicitudes, ofertas ni calificaciones anteriores. Podrás recibir los beneficios de bienvenida vigentes.</p>'''),
         sec("contenido", "Tu contenido y nuestra marca",
             "Tus fotos y textos siguen siendo tuyos; nos permites mostrarlos en Pati.",
             '''<p>Conservas los derechos sobre las fotos y textos que publicas. Nos das permiso, gratuito y mientras tengas el contenido publicado, para alojarlo y mostrarlo dentro de Pati con el fin de prestar el servicio. Declaras que tienes derecho a publicar ese contenido.</p>
@@ -268,17 +280,19 @@ def terms(L, email, wa_link, wa_human):
             '''<p>Escríbenos a %s. Atendemos de lunes a viernes, de 8 a. m. a 8 p. m.</p>''' % contact),
     ]
     intro = '<p class="legal-intro">Estas son las reglas para usar Pati. Las escribimos para que se entiendan: cada sección empieza con un resumen “en simple”.</p>'
-    return render(S, intro)
+    return render(S, intro, updated="30 de diciembre de 2026")
 
 
 # ----------------------------------------------------------------- eliminar cuenta
 # Lo que se conserva tras eliminar la cuenta (Google Play pide decirlo en la URL de eliminación).
 RETAINED_ROWS = [
-    ["Registros de compras de créditos, si las hubo", "Obligaciones tributarias", "5 años"],
+    ["Identificador técnico anterior, sin celular ni perfil", "Evitar que operaciones atrasadas restauren datos eliminados", "Hasta 2 años después del cierre"],
+    ["Referencia del trámite y registros de auditoría de datos personales", "Acreditar la atención y la seguridad del tratamiento", "Al menos 2 años"],
+    ["Correo de contacto del trámite", "Comunicar el resultado", "Hasta confirmar el envío del resultado final. Si hay una incidencia, hasta aclararla."],
     ["Hojas del Libro de Reclamaciones que presentaste", "Lo exige el reglamento del Libro de Reclamaciones", "Al menos 2 años desde su presentación"],
     ["Denuncias y sanciones por fraude o abuso", "Evitar que se vuelva a defraudar y atender reclamos o procesos", "Mientras dure el caso, hasta 2 años"],
-    ["Calificaciones que dejaste a vendedores", "Mantener la reputación de los vendedores", "Se anonimizan: dejan de identificarte"],
-    ["Registros técnicos del servidor (logs)", "Seguridad del servicio", "Se borran solos a los 30 días"],
+    ["Puntuaciones que diste a otros vendedores", "Mantener su reputación sin identificarte ni guardar tus comentarios", "Solo en totales anónimos mientras exista el vendedor"],
+    ["Registros técnicos ordinarios", "Seguridad del servicio", "30 días"],
 ]
 
 
@@ -286,19 +300,51 @@ def delete_account(email, wa_link, wa_human):
     RETAINED = table(["Dato", "Por qué", "Plazo"], label="Datos que conservamos", rows=RETAINED_ROWS)
     return '''<section class="trust legal">
   <div class="wrap legal-wrap prose">
-    <p class="legal-intro">Puedes eliminar tu cuenta de Pati cuando quieras. Así funciona.</p>
+    <p class="legal-intro">También puedes solicitar el cierre si usaste Pati por WhatsApp o si tu cuenta está suspendida.</p>
+    <form id="closure" class="card claim-form" hidden method="post" autocomplete="off">
+      <progress max="4" value="1" aria-label="Avance de la solicitud"></progress>
+      <fieldset>
+        <legend>1. Verifica tu celular</legend>
+        <label>Celular registrado en Pati<input id="close-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="987 654 321" required maxlength="18"></label>
+        <p>Enviaremos un código por SMS para verificar que la cuenta es tuya.</p>
+      </fieldset>
+      <fieldset disabled hidden>
+        <legend>2. Ingresa el código del SMS</legend>
+        <label>Código de 6 dígitos<input id="close-sms" required pattern="[0-9]{6}" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+      </fieldset>
+      <fieldset disabled hidden>
+        <legend>3. Revisa qué perderás</legend>
+        <p>Cerraremos tus sesiones y eliminaremos tus perfiles, pedidos, ofertas, ubicaciones, fotos, tiendas, favoritos y productos. No podrás recuperarlos.</p>
+        <strong id="close-balance"></strong>
+        <label>Correo de contacto<input id="close-email" type="email" required maxlength="254" autocomplete="email"></label>
+        <p class="hint">Solo para verificar el correo y comunicar el resultado. Al confirmar el envío de la respuesta final, retiraremos la dirección del trámite.</p>
+        <label class="check"><input required type="checkbox"> Entiendo que la eliminación es irreversible y que perderé mi saldo gratuito.</label>
+      </fieldset>
+      <fieldset disabled hidden>
+        <legend>4. Confirma la eliminación</legend>
+        <label>Código de 8 dígitos enviado a tu correo<input id="close-code" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="one-time-code"></label>
+        <p>El código vence en 15 minutos. Al confirmar, tu cuenta se bloqueará de inmediato y comenzará el borrado.</p>
+      </fieldset>
+      <p role="alert" hidden></p>
+      <button class="btn" type="submit">Enviar código por SMS</button>
+      <button class="secondary" type="button" id="close-resend" hidden>Reenviar código</button>
+      <button class="secondary" type="button" id="close-reset" hidden>Cancelar y volver al inicio</button>
+      <div id="close-done" hidden role="status" tabindex="-1">
+        <h2>Solicitud recibida</h2><p>Cerramos tus sesiones. Te enviaremos el resultado por correo. Guarda tu referencia.</p><output></output>
+      </div>
+    </form>
     <div class="steps-legal">
-      <article class="card"><h2>Desde la app</h2><ol><li>Abre Pati e inicia sesión.</li><li>Entra a tu <strong>Perfil</strong>.</li><li>Elige <strong>Eliminar cuenta</strong> y confirma.</li></ol></article>
-      <article class="card"><h2>Sin la app</h2><p>Escríbenos desde el número de celular registrado en tu cuenta y pide la eliminación:</p>
+      <article class="card"><h2>Desde la app</h2><ol><li>Abre Pati e inicia sesión.</li><li>Entra a tu <strong>Perfil</strong>.</li><li>Elige <strong>Eliminar mi cuenta o datos</strong>, luego <strong>Eliminar mi cuenta</strong> y verifica tu celular y correo antes de confirmar.</li></ol></article>
+      <article class="card"><h2>¿Necesitas ayuda?</h2><p>Si no tienes acceso al celular o al formulario, contáctanos para verificar tu identidad y atender tu solicitud.</p>
         <a class="btn wa" href="%s">[[wa]]Pedir por WhatsApp</a>
         <p>o al correo <a href="mailto:%s?subject=Eliminar%%20mi%%20cuenta%%20de%%20Pati">%s</a> indicando tu número de celular. Para proteger tu cuenta, podemos pedirte confirmar que eres el titular.</p></article>
     </div>
     <h2>Qué se elimina</h2>
     <ul><li>Tu cuenta y perfil: nombre, celular, distrito, fecha de nacimiento y género.</li><li>Si eres vendedor: tu perfil de negocio, catálogo, fotos, ofertas, créditos y código de referido.</li><li>Tus solicitudes, sus fotos y la ubicación con que se crearon, y tus favoritos.</li><li>Los comentarios que nos enviaste desde la app y tu historial de notificaciones.</li><li>El token de notificaciones de tu dispositivo y tu perfil en la analítica de uso.</li></ul>
     <h2>Antes de eliminarla, ten en cuenta</h2>
-    <ul><li><strong>Pierdes todos tus créditos</strong>, tanto los gratuitos como los comprados. Antes de confirmar, la app te muestra cuántos tienes.</li><li><strong>Si tu cuenta está suspendida</strong> porque el equipo de Pati revisó una denuncia, no podrás eliminarla mientras dure la suspensión. Cuando termine, podrás hacerlo.</li><li><strong>Puedes volver cuando quieras</strong> creando una cuenta nueva, incluso con el mismo celular. Empezará desde cero, como cualquier cuenta nueva: no recuperarás nada de lo eliminado.</li></ul>
+    <ul><li><strong>Pierdes todos tus créditos gratuitos.</strong> Te mostraremos tu saldo antes de confirmar si eres vendedor.</li><li><strong>Puedes volver cuando termine el proceso</strong> creando una cuenta nueva, incluso con el mismo celular. Empezará desde cero, como cualquier cuenta nueva: no recuperarás nada de lo eliminado.</li></ul>
     <h2>Plazo</h2>
-    <p>Al confirmar, tu sesión se cierra y tu cuenta deja de estar disponible de inmediato. Eliminamos tus datos dentro de los <strong>30 días</strong> siguientes a tu solicitud.</p>
+    <p>Al confirmar, tu sesión se cierra y tu cuenta deja de estar disponible de inmediato. Nuestro objetivo es eliminar los datos operativos en 24 horas. Respondemos en un máximo ordinario de <strong>10 días hábiles</strong> desde el día siguiente de la solicitud. Si se requiere una ampliación justificada te avisaremos dentro de ese plazo. Las copias de recuperación protegidas expiran según su ciclo. Al restaurarlas volvemos a aplicar las eliminaciones antes de dar acceso.</p>
     <h2>Qué conservamos y por cuánto tiempo</h2>
     <p>Solo conservamos lo siguiente, por los motivos indicados y únicamente para ese fin. Vencido el plazo, lo eliminamos.</p>
 ''' % (wa_link, email, email) + RETAINED + '''    <p>Más detalles en nuestra <a href="/privacidad/">Política de privacidad</a>.</p>

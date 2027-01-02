@@ -26,6 +26,15 @@ test('mock: valida y responde 200 sin tocar ningún servicio', async () => {
   assert.equal(JSON.parse(res.body).mode, 'mock');
 });
 
+test('TTL numérico solo en DynamoDB a los 12 meses, incluido el 29 de febrero', async () => {
+  const { calls, deps } = fakes();
+  deps.now = () => new Date('2028-02-29T12:00:00.001Z');
+  await createHandler(deps)(ev(valid));
+  assert.equal(calls.saved[0].expiresAt, Date.parse('2029-02-28T12:00:01Z') / 1000);
+  assert.equal(calls.rows[0].expiresAt, undefined);
+  assert.equal(calls.mailed[0].expiresAt, undefined);
+});
+
 test('live: guarda, envía correo y agrega fila', async () => {
   const { calls, deps } = fakes();
   const res = await createHandler(deps)(ev(valid));

@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Por defecto prueba la web local (web/ servida en :4173).
 // BASE_URL=https://dev-web.pati.pe npm run test:smoke  → prueba un sitio desplegado.
-const baseURL = process.env.BASE_URL || "http://localhost:4173";
+const baseURL = process.env.BASE_URL || "http://127.0.0.1:4173";
 const local = !process.env.BASE_URL;
 
 export default defineConfig({
@@ -17,6 +17,6 @@ export default defineConfig({
     { name: "android", use: { ...devices["Pixel 7"] } },
   ],
   webServer: local
-    ? { command: "python3 -m http.server 4173 --directory web", url: "http://localhost:4173", reuseExistingServer: !process.env.CI, stdout: "ignore", stderr: "ignore" }
+    ? { command: "node tools/python.cjs tools/site/serve.py", url: baseURL, reuseExistingServer: !process.env.CI, stdout: "ignore", stderr: "ignore" }
     : undefined,
 });

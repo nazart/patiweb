@@ -41,7 +41,7 @@ Directamente al vendedor, como acuerden entre ustedes. Pati no cobra ni recibe p
 Antes de decidir ves la oferta completa, la tienda y su ubicación. Pide comprobante, prefiere medios de pago con respaldo y desconfía de precios demasiado bajos. Si algo sale mal, denuncia la oferta desde la app.
 
 **¿El vendedor ve mi número?**
-No. El vendedor ve la descripción, la categoría y las fotos de tu pedido, pero no tu número de celular.
+Pati no muestra tu número de celular ni tu ubicación exacta. Los vendedores seleccionados pueden ver tu primer nombre, la descripción y, si las hay, la categoría y las fotos del pedido. Evita incluir datos personales en el texto o las fotos.
 
 **¿Cómo me registro como vendedor?**
 Descarga la app, regístrate con tu celular, completa los datos de tu negocio y tu catálogo. Desde ese momento te llegan pedidos de tu rubro y empiezas con 20 créditos gratis.
@@ -50,7 +50,7 @@ Descarga la app, regístrate con tu celular, completa los datos de tu negocio y 
 Pati sale en Google Play y App Store el 31 de octubre de 2026.
 
 **¿Cómo elimino mi cuenta?**
-Desde la app, en tu perfil, o pidiéndonoslo por WhatsApp o correo. Te explicamos todo en pati.pe/eliminar-cuenta.
+En tu perfil o desde el formulario web, incluso si desinstalaste la app. Te explicamos todo en pati.pe/eliminar-cuenta.
 
 ## Novedades
 
