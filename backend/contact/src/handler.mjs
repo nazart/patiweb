@@ -15,6 +15,15 @@ const json = (statusCode, body) => ({
   body: JSON.stringify(body),
 });
 
+// Un año calendario en UTC. El aniversario del 29 de febrero es el 28.
+export function contactExpiresAt(createdAt) {
+  const expiry = new Date(createdAt);
+  const month = expiry.getUTCMonth();
+  expiry.setUTCFullYear(expiry.getUTCFullYear() + 1);
+  if (expiry.getUTCMonth() !== month) expiry.setUTCDate(0);
+  return Math.ceil(expiry.getTime() / 1000);
+}
+
 export function createHandler({ mode = 'mock', store, mailer, sheet, limiter, now = () => new Date(), log = console } = {}) {
   return async function handler(event) {
     if (event?.routeKey === 'POST /reclamos') return claim(event);
@@ -46,11 +55,11 @@ export function createHandler({ mode = 'mock', store, mailer, sheet, limiter, no
 
     if (limiter && !(await limiter.allow(ip))) return json(429, { ok: false, error: 'rate_limited' });
 
-    await store.save(msg); // si esto falla, la Lambda responde 500 y el visitante puede reintentar
+    await store.save({ ...msg, expiresAt: contactExpiresAt(msg.createdAt) }); // si esto falla, la Lambda responde 500 y el visitante puede reintentar
 
     const side = await Promise.allSettled([mailer.send(msg), sheet.append(msg)]);
     side.forEach((r, i) => {
-      if (r.status === 'rejected') log.error(JSON.stringify({ evt: 'contact.side_effect_failed', target: i ? 'sheet' : 'email', id: msg.id, error: String(r.reason?.message || r.reason) }));
+      if (r.status === 'rejected') log.error(JSON.stringify({ evt: 'contact.side_effect_failed', target: i ? 'sheet' : 'email', id: msg.id }));
     });
 
     return json(200, { ok: true, id: msg.id });
@@ -85,7 +94,7 @@ export function createHandler({ mode = 'mock', store, mailer, sheet, limiter, no
 
     const side = await Promise.allSettled([mailer.sendClaim(c), sheet.appendClaim(c)]);
     side.forEach((r, i) => {
-      if (r.status === 'rejected') log.error(JSON.stringify({ evt: 'claim.side_effect_failed', target: i ? 'sheet' : 'email', number: c.number, error: String(r.reason?.message || r.reason) }));
+      if (r.status === 'rejected') log.error(JSON.stringify({ evt: 'claim.side_effect_failed', target: i ? 'sheet' : 'email', number: c.number }));
     });
     return json(200, { ok: true, number: c.number, createdAt: c.createdAt, emailed: side[0].status === 'fulfilled' });
   }

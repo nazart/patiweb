@@ -57,10 +57,10 @@ FAQ = [
     ("¿A qué vendedores llega mi pedido?", "A vendedores del rubro que están cerca de ti, a unos 3 km. Por eso la app usa tu ubicación mientras la usas."),
     ("¿Cómo pago lo que compro?", "Directamente al vendedor, como acuerden entre ustedes. Pati no cobra ni recibe pagos por las compras: si alguien te pide pagar “a Pati”, es un fraude."),
     ("¿Cómo compro seguro?", "Antes de decidir ves la oferta completa, la tienda y su ubicación. Pide comprobante, prefiere medios de pago con respaldo y desconfía de precios demasiado bajos. Si algo sale mal, denuncia la oferta desde la app."),
-    ("¿El vendedor ve mi número?", "No. El vendedor ve la descripción, la categoría y las fotos de tu pedido, pero no tu número de celular."),
+    ("¿El vendedor ve mi número?", "Pati no muestra tu número de celular ni tu ubicación exacta. Los vendedores seleccionados pueden ver tu primer nombre, la descripción y, si las hay, la categoría y las fotos del pedido. Evita incluir datos personales en el texto o las fotos."),
     ("¿Cómo me registro como vendedor?", "Descarga la app, regístrate con tu celular, completa los datos de tu negocio y tu catálogo. Desde ese momento te llegan pedidos de tu rubro y empiezas con 20 créditos gratis."),
     ("¿Cuándo puedo descargar Pati?", "Pati sale en Google Play y App Store el 31 de octubre de 2026."),
-    ("¿Cómo elimino mi cuenta?", "Desde la app, en tu perfil, o pidiéndonoslo por WhatsApp o correo. Te explicamos todo en pati.pe/eliminar-cuenta."),
+    ("¿Cómo elimino mi cuenta?", "En tu perfil o desde el formulario web, incluso si desinstalaste la app. Te explicamos todo en pati.pe/eliminar-cuenta."),
 ]
 
 def esc(s): return html.escape(s, quote=True)
@@ -305,7 +305,7 @@ HOME = '''
         <p class="big big-sm">Siempre tendrás créditos gratis.</p>
         <p>Cada oferta que envías usa 1 crédito. Y los créditos te llegan gratis:</p>
         <div class="earn">
-          <div><em>[[ico:gift]]</em><p><b>20 de bienvenida + 15 cada mes</b><span>Gratis, para que respondas pedidos desde el primer día.</span></p></div>
+          <div><em>[[ico:gift]]</em><p><b>20 de bienvenida + 15 cada mes</b><span>Son gratis y los que no uses se acumulan.</span></p></div>
           <div><em>[[ico:chat]]</em><p><b>Comparte tu código</b><span>Invita a otro negocio: ganan 10 créditos cada uno.</span></p></div>
         </div>
       </article>
@@ -416,7 +416,7 @@ page("/terminos/", "Términos y condiciones · Pati",
 
 page("/eliminar-cuenta/", "Eliminar tu cuenta · Pati",
      "Cómo eliminar tu cuenta de Pati desde la app o sin ella, qué datos se borran y en qué plazo.",
-     inner("Eliminar tu cuenta.", "Desde la app o pidiéndonoslo, cuando quieras.") + legal.delete_account(EMAIL, _wa_del, WA_HUMAN).replace("[[wa]]", ICON_WA))
+     inner("Eliminar tu cuenta.", "Desde tu perfil o aquí mismo, sin instalar la app.") + legal.delete_account(EMAIL, _wa_del, WA_HUMAN).replace("[[wa]]", ICON_WA))
 
 page("/libro-de-reclamaciones/", "Libro de Reclamaciones · Pati",
      "Libro de Reclamaciones virtual de Pati.pe: presenta tu reclamo o queja conforme al Código de Protección y Defensa del Consumidor.",
@@ -713,6 +713,7 @@ open(os.path.join(ROOT, "js", "site.js"), "w").write("""// Única JS del sitio. 
 """)
 with open(os.path.join(ROOT, "js", "site.js"), "a") as _f:
     _f.write(open(os.path.join(HERE, "claims.js")).read())
+    _f.write("\n" + open(os.path.join(HERE, "closure.js")).read())
 
 
 # ----------------------------------------------------------------- llms.txt y sitemap

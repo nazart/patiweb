@@ -38,7 +38,7 @@ export async function makeAwsDeps(env) {
         TableName: table,
         ConditionExpression: 'attribute_not_exists(pk)',
         Item: {
-          pk: S(`msg#${m.id}`), id: S(m.id), createdAt: S(m.createdAt), name: S(m.name), email: S(m.email),
+          pk: S(`msg#${m.id}`), expiresAt: { N: String(m.expiresAt) }, id: S(m.id), createdAt: S(m.createdAt), name: S(m.name), email: S(m.email),
           phone: S(m.phone), reason: S(m.reason), message: S(m.message), page: S(m.page), ip: S(m.ip), userAgent: S(m.userAgent),
         },
       }));
