@@ -1,0 +1,6 @@
+# El generador comprueba estos archivos byte por byte también en Windows.
+web/**/*.html text eol=lf
+web/css/*.css text eol=lf
+web/js/*.js text eol=lf
+web/llms.txt text eol=lf
+web/sitemap.xml text eol=lf

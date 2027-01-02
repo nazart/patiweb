@@ -546,6 +546,16 @@ img.avatar{object-fit:cover;background:#fff}
 .claim-head h2{font-size:26px;margin-top:6px}
 .claim-defs{display:grid;gap:6px;margin:0 0 18px;color:var(--ink-2);font-size:15.5px}
 .claim-form{display:grid;gap:18px}
+#closure{margin:24px auto 32px;padding:clamp(18px,4vw,34px);max-width:660px}
+#closure[hidden],#closure [hidden]{display:none}
+#closure .btn{justify-content:center;width:100%;min-height:50px}
+#closure .danger{color:white;background:#a42436}
+#closure .secondary{background:transparent;color:var(--ink);cursor:pointer;border:none;font:inherit;font-weight:700;text-decoration:underline;padding:9px}
+#closure [role=alert]{color:#a42436;font-weight:700}
+#closure button:disabled{opacity:.65;cursor:wait}
+#closure output{display:block;color:var(--ink);overflow-wrap:anywhere;font-weight:700;user-select:all}
+#closure progress{width:100%;accent-color:var(--ink);height:10px}
+#closure legend{display:block}
 .claim-form fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}
 .claim-form legend{display:flex;align-items:center;gap:10px;font:800 20px/1.2 var(--font);margin-bottom:6px;padding:0}
 .claim-form legend .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--yellow);color:#1E1340;border:2px solid #1E1340;font-size:15px}
