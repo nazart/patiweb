@@ -6,10 +6,18 @@ import json, os, re, sys, html, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pati_icons import icon  # íconos propios (reemplazan a los emojis)
 from datetime import date
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.normpath(os.path.join(HERE, "..", "..", "web"))  # los assets (fotos, fuentes) viven aquí
 ROOT = sys.argv[1] if len(sys.argv) > 1 else WEB
+
+
+def write_file(path, content):
+    # check.py compara los bytes generados con los de Git en Windows y Linux.
+    with open(path, "w", encoding="utf-8", newline="\n") as file:
+        file.write(content)
+
 
 # ----------------------------------------------------------------- datos
 SITE = "https://pati.pe"
@@ -83,7 +91,7 @@ def stores():
 
 ICONS_DIR = os.path.join(HERE, "icons")  # Simple Icons (CC0), simple-icons@13.21.0
 def social_icon(n):
-    svg = open(os.path.join(ICONS_DIR, {"X": "x", "LinkedIn": "linkedin"}.get(n, n.lower()) + ".svg")).read()
+    svg = Path(ICONS_DIR, {"X": "x", "LinkedIn": "linkedin"}.get(n, n.lower()) + ".svg").read_text(encoding="utf-8")
     d = re.search(r'<path d="([^"]+)"', svg).group(1)
     return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="%s"/></svg>' % d
 
@@ -201,7 +209,7 @@ def page(path, title, desc, body, show_header=True, extra_ld=None, robots="index
     doc = re.sub(r"\[\[ico:(\w+)(?::([\w-]+))?\]\]", lambda m: icon(m.group(1), m.group(2) or "ico"), doc)
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path.endswith("/") and path != "/" else os.path.join(ROOT, "index.html" if path == "/" else path.strip("/"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w").write(doc)
+    write_file(out, doc)
     return out
 
 # ----------------------------------------------------------------- home
@@ -596,7 +604,7 @@ p404 = page("/404.html", "Página no encontrada · Pati", "Esta página no exist
 <section class="trust"><div class="wrap"><a class="btn" href="/">Volver al inicio</a></div></section>''', robots="noindex")
 
 # ----------------------------------------------------------------- css, js, fuentes
-css = open(os.path.join(HERE, "base.css")).read()
+css = Path(HERE, "base.css").read_text(encoding="utf-8")
 css = css.replace("--font:'Bricolage Grotesque',system-ui,sans-serif;", "--font:'Bricolage Grotesque',system-ui,sans-serif;")
 css = re.sub(r"/\* notas de revisión del prototipo \*/\n\.todo\{[^}]*\}\n", "", css)
 css = css.replace(".js .screen.on ~ .drop,.js .phone.on .drop", ".js .phone.on .drop")
@@ -609,17 +617,17 @@ for a, b in [(".how .h2 mark{background:var(--yellow)}", ".how .h2 mark{--mk:var
 css = css.replace("mark{background:#fff;color:#1E1340;", "mark{color:#1E1340;")
 css = css.replace(".mark{display:block;aspect-ratio:1308/1544;height:auto}", ".mark{display:block;height:auto}")
 css = css.replace("footer .pill{justify-self:start;font-size:28px;box-shadow:3px 3px 0 #000}", "footer .pill{justify-self:start;font-size:28px;box-shadow:3px 3px 0 #000;color:#1E1340}")
-css += open(os.path.join(HERE, "pages.css")).read()
+css += Path(HERE, "pages.css").read_text(encoding="utf-8")
 os.makedirs(os.path.join(ROOT, "css"), exist_ok=True)
 os.makedirs(os.path.join(ROOT, "js"), exist_ok=True)
-open(os.path.join(ROOT, "css", "base.css"), "w").write("/* Pati: estilos del sitio (diseño v3 \"Color peruano\"), mobile-first. */\n" + css.strip() + "\n")
+write_file(Path(ROOT, "css", "base.css"), "/* Pati: estilos del sitio (diseño v3 \"Color peruano\"), mobile-first. */\n" + css.strip() + "\n")
 
-open(os.path.join(ROOT, "css", "fonts.css"), "w").write("""/* Bricolage Grotesque (variable: opsz 12–96, wght 400–800), auto-alojada. */
+write_file(Path(ROOT, "css", "fonts.css"), """/* Bricolage Grotesque (variable: opsz 12–96, wght 400–800), auto-alojada. */
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 """)
 
-open(os.path.join(ROOT, "js", "site.js"), "w").write("""// Única JS del sitio. Sin JS todo se ve completo (la clase html.js la pone un script inline en <head>).
+site_js = """// Única JS del sitio. Sin JS todo se ve completo (la clase html.js la pone un script inline en <head>).
 // 1) El chat de ejemplo del hero se anima la primera vez que entra en pantalla.
 // 2) En la home, el header fijo aparece cuando el logo grande del hero sale de pantalla.
 // 3) Entradas suaves de títulos y tarjetas al hacer scroll.\n// 4) Cierra el menú al elegir un enlace. 5) Envía el formulario de contacto (simulado, endpoint o mailto).
@@ -710,10 +718,10 @@ open(os.path.join(ROOT, "js", "site.js"), "w").write("""// Única JS del sitio. 
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   els.forEach(function (el) { ro.observe(el); });
 })();
-""")
-with open(os.path.join(ROOT, "js", "site.js"), "a") as _f:
-    _f.write(open(os.path.join(HERE, "claims.js")).read())
-    _f.write("\n" + open(os.path.join(HERE, "closure.js")).read())
+"""
+site_js += Path(HERE, "claims.js").read_text(encoding="utf-8")
+site_js += "\n" + Path(HERE, "closure.js").read_text(encoding="utf-8")
+write_file(Path(ROOT, "js", "site.js"), site_js)
 
 
 # ----------------------------------------------------------------- llms.txt y sitemap
@@ -782,10 +790,10 @@ Visión: Pati empieza conectando a quien compra con quien vende, pero busca ser 
 """.format(wa=WA_HUMAN, email=EMAIL, site=SITE, name=LEGAL["name"], ruc=LEGAL["ruc"], addr=LEGAL["address"],
            faq="\n\n".join("**%s**\n%s" % (q, a) for q, a in FAQ),
            news="\n".join("- %s: %s. %s" % (n["label"], n["title"], n["text"]) for n in NEWS))
-open(os.path.join(ROOT, "llms.txt"), "w").write(llms)
+write_file(Path(ROOT, "llms.txt"), llms)
 
 urls = [("/", "weekly", "1.0"), ("/nosotros/", "monthly", "0.7"), ("/contacto/", "monthly", "0.6"), ("/novedades/", "weekly", "0.8"), ("/privacidad/", "yearly", "0.3"), ("/terminos/", "yearly", "0.3"), ("/libro-de-reclamaciones/", "yearly", "0.3"), ("/eliminar-cuenta/", "yearly", "0.3")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     "  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>\n" % (SITE, u, TODAY, f, p) for u, f, p in urls) + "</urlset>\n"
-open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
+write_file(Path(ROOT, "sitemap.xml"), sm)
 print("ok")
